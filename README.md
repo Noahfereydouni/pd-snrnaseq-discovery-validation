@@ -5,6 +5,8 @@ Discovery in a Primary Cohort and Independent Cross-Cohort Validation."**
 
 Noah Fereydouni, Nika Abravan
 
+Preprint: [10.5281/zenodo.22172961](https://doi.org/10.5281/zenodo.22172961)
+
 ## Overview
 
 A discovery-and-validation single-nucleus RNA-seq study across two independent, publicly
@@ -15,8 +17,11 @@ available human postmortem cohorts:
 | Discovery | GSE157783 | Smajić et al., 2022 (Brain) | Midbrain, 11 donors (5 PD, 6 control) |
 | Validation | GSE184950 | Wang et al., 2024 (Sci Adv) | Substantia nigra, ~84,000 nuclei after subsetting |
 
-A six-gene candidate panel (CHI3L1, NEAT1, MOBP, PBX1, EN2, LINGO1) was nominated in the
+A five-gene candidate panel (NEAT1, MOBP, PBX1, EN2, LINGO1) was nominated in the
 discovery cohort and tested for replication in the validation cohort, alongside TH.
+CHI3L1 was part of the original six-gene panel and was removed after the code check
+described below (item 3). Two of the five replicated: NEAT1 in astrocytes and MOBP in
+oligodendrocytes. The dopaminergic candidates did not, and one could not be tested.
 
 ## Repository structure
 
@@ -55,7 +60,7 @@ results/
 
 These are the original R Markdown sources that produced the manuscript's numbers, included
 unmodified. Local paths (`~/Desktop/PD_Project_Fresh/...`) are left in place deliberately so
-the provenance chain is auditable — replace them with your own paths to rerun.
+the provenance chain is auditable; replace them with your own paths to rerun.
 
 ## Data availability
 
@@ -77,7 +82,7 @@ that check are recorded below so the provenance of each reported number is trace
 **Resolved**
 
 1. **Sex correction.** Earlier drafts claimed the primary-cohort DE used logistic regression
-   with donor sex as a latent variable. It does not — the `FindMarkers()` calls in
+   with donor sex as a latent variable. It does not. The `FindMarkers()` calls in
    `01_...Rmd` run Seurat's default Wilcoxon test. The GSE157783 object as distributed
    carries no sex annotation (metadata holds `orig.ident`, `Patient_ID`, `Condition`,
    `Doublet_Class` and clustering resolutions only), so the covariate was unavailable rather
@@ -96,7 +101,7 @@ that check are recorded below so the provenance of each reported number is trace
 
 4. **Endothelial-cell subsetting.** Removal is an explicit `subset(idents = c(...))` whitelist,
    unrelated to scDblFinder. Because every DE test runs within a single annotated cell type,
-   the subsetting cannot change any reported statistic — confirmed by the July 2026 validation
+   the subsetting cannot change any reported statistic, as confirmed by the July 2026 validation
    run against the unsubset object, which reproduced the Table 3 values exactly.
 
 5. **Pseudobulk file collision.** `01_...Rmd` wrote a Seurat `FindMarkers()` result to
@@ -108,11 +113,11 @@ that check are recorded below so the provenance of each reported number is trace
 
 **Open**
 
-6. **Dopaminergic nucleus count — export selected.** Two vintages of
+6. **Dopaminergic nucleus count: export selected.** Two vintages of
    `DE_Dopaminergic_Neurons.csv` exist. The version committed in `results/` has ~49 PD and
    ~196 control dopaminergic nuclei and is the authoritative export for this manuscript; all
    dopaminergic statistics in Tables 1–3 come from it. A later export, produced after a QC
-   change, contains only 5 PD and ~71 control nuclei — `pct.1` there takes only the values
+   change, contains only 5 PD and ~71 control nuclei, and `pct.1` there takes only the values
    0, 0.2, 0.4, 0.6, 0.8, 1.0. In that version PBX1 and LINGO1 saturate at 5/5 and reverse
    direction with uncorrected p-values of 0.43 and 0.55, TH falls below the `min.pct`
    detection pre-filter and is absent from the file entirely, and all 44 significant genes

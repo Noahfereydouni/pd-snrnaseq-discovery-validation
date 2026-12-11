@@ -7,7 +7,7 @@ Analysis outputs backing the numbers reported in the manuscript. All files are S
 
 Columns: gene symbol (row name), `p_val`, `avg_log2FC`, `pct.1` (fraction of PD nuclei
 expressing), `pct.2` (fraction of control nuclei expressing), `p_val_adj` (Bonferroni).
-Note that `pct.1` and `pct.2` are **fractions, not percentages** — 0.484 means 48.4%.
+Note that `pct.1` and `pct.2` are **fractions, not percentages**: 0.484 means 48.4%.
 
 | File | Cell type | Backs |
 |---|---|---|
